@@ -92,6 +92,26 @@ void main() {
     expect(t.s.fehler, contains('Sparsam'));
   });
 
+  test('ohne Bild bei H.264: die Meldung nennt HEVC nicht', () async {
+    final t = bauen(verhalten: (_) => const OhneBild(codec: 'h264'));
+    await t.s.spielen(_fernsehen);
+    expect(t.s.phase, TvPhase.fehler);
+    expect(t.s.fehler, contains('kein Bild'));
+    expect(t.s.fehler, isNot(contains('HEVC')));
+  });
+
+  test('nach dem ersten Bild wechselt ein spaeteres OhneBild den Weg nicht', () async {
+    final t = bauen();
+    await t.s.spielen(_fernsehen);
+    final weg = t.s.weg;
+    final n = t.w.geoeffnet.length;
+    t.w.melden(const OhneBild());
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(t.s.phase, TvPhase.laeuft);
+    expect(t.s.weg, weg);
+    expect(t.w.geoeffnet.length, n);
+  });
+
   test('Radio: Ton ohne Bild ist kein Fehler', () async {
     final t = bauen(verhalten: (_) => const OhneBild());
     await t.s.spielen(_radio);
