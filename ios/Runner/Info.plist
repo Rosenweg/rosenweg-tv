@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Im Haus holt die App die Sender direkt von udpxy im Hausnetz (HTTP); dafuer fragt iOS nach "Lokales Netzwerk". -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Rosenweg TV holt die Sender im Haus direkt aus dem Hausnetz.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Die Kamera liest QR-Codes und nimmt Fotos auf.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

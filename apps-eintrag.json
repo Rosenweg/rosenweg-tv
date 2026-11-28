@@ -4,9 +4,9 @@
   "name": "Rosenweg TV",
   "repo": "Rosenweg/rosenweg-tv",
   "paket": "ch.rosenweg4303.tv",
-  "logo": "/img/apps/rosenweg-tv.png",
+  "logo": "/img/apps/rosenweg-tv.png?v=20261128",
   "reihenfolge": 100,
-  "text": "Fernsehen im Rosenweg: Sender, Programm (Jetzt/Danach), im Haus direkt, unterwegs über den Streamer.",
-  "fuer": "",
+  "text": "Fernsehen im Rosenweg: alle Sender mit Suche und Programm (Jetzt/Danach, 7 Tage), im Haus direkt, unterwegs über den Streamer; auf dem Fernseher mit der Fernbedienung (Google TV).",
+  "fuer": "Für alle Bewohner und Eigentümer mit Rosenweg-Konto. Optional eine PIN je Gerät als Kindersicherung.",
   "technik": false
 }
