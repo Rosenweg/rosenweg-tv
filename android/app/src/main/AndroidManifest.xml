@@ -4,10 +4,16 @@
     <!-- Scannen und Foto (rosenweg_basis); NFC fuer die Rosenweg-Karte bringt die Basis mit -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Google TV / Android TV: Fernseher ohne Touchscreen, Bedienung mit der Fernbedienung
+         (Steuerkreuz). required=false: dieselbe APK laeuft auch auf Handy und Tablet. -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
     <application
         android:label="Rosenweg TV"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/tv_banner">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -28,6 +34,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Startbildschirm von Google TV (Banner 320x180) -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
             </intent-filter>
         </activity>
         <!-- Ruecksprung der Anmeldung (ch.rosenweg4303.tv:/anmeldung) bringt

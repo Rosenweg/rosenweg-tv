@@ -57,7 +57,8 @@ CODENAME="$(. /etc/os-release; echo "${VERSION_CODENAME:-}")"
 
 NOETIG="dpkg-dev binutils patchelf librsvg2-bin file lintian"
 [ "$NUR_PAKET" -eq 1 ] || NOETIG="$NOETIG clang cmake ninja-build pkg-config xz-utils curl unzip git
-        ca-certificates libgtk-3-dev liblzma-dev libstdc++-14-dev libsecret-1-dev libjsoncpp-dev"
+        ca-certificates libgtk-3-dev liblzma-dev libstdc++-14-dev libsecret-1-dev libjsoncpp-dev
+        libmpv-dev"
 fehlt=""
 for p in $NOETIG; do dpkg -s "$p" >/dev/null 2>&1 || fehlt="$fehlt $p"; done
 if [ -n "$fehlt" ]; then
@@ -179,7 +180,8 @@ SHLIBS="$(cd "$ARBEIT" && dpkg-shlibdeps -O -l"$BAUM$ZIEL/lib" "${ELF[@]}" 2>"$A
 #   laedt libgssapi_krb5.so.2 per FFI (Paket libgssapi-krb5-2).
 # Gespeicherte Anmeldung braucht einen Secret-Service-Dienst; ohne ihn gilt
 # sie bis Programmende (rosenweg_basis Schluesselbund) — darum nur empfohlen.
-DEPENDS="$SHLIBS, libgssapi-krb5-2, xdg-utils"
+# - Abspieler: media_kit laedt libmpv.so.2 zur Laufzeit (dlopen, Paket libmpv2).
+DEPENDS="$SHLIBS, libgssapi-krb5-2, libmpv2, xdg-utils"
 RECOMMENDS="gnome-keyring"
 
 GROESSE="$(du -sk --apparent-size "$BAUM" | cut -f1)"

@@ -47,6 +47,11 @@ jobs:
       app: rosenweg-tv
       paket: ch.rosenweg4303.tv
       titel: Rosenweg TV
+      # media_kit baut gegen die mpv-Header (Linux-Job); braucht rosenweg-basis mit Eingang systempakete
+      systempakete: libmpv-dev
+      # Web-Seite, die die App auf den Stationen ersetzt (Kennung aus /api/stations/<id>/apps):
+      # tv.html, "TV / Fernsehen" im Stationen-Menue. Braucht rosenweg-basis mit stationen_seite (PR #37).
+      stationen_seite: rosenweg-isp-tv
       veroeffentlichen: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     # nur bei Push auf main; bei pull_request leer (Debug-Signatur)
     secrets:
@@ -61,3 +66,6 @@ jobs:
       NOTAR_ISSUER: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.NOTAR_ISSUER || '' }}
       WINDOWS_ZERTIFIKAT_PFX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.WINDOWS_ZERTIFIKAT_PFX || '' }}
       WINDOWS_ZERTIFIKAT_PASSWORT: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.WINDOWS_ZERTIFIKAT_PASSWORT || '' }}
+      # GitHub App "Rosenweg Pakete" (nur os-stationen), fuer stationen_seite
+      PAKETE_APP_ID: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.PAKETE_APP_ID || '' }}
+      PAKETE_APP_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.PAKETE_APP_KEY || '' }}

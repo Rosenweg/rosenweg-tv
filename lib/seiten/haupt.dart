@@ -2,51 +2,113 @@
 import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
-import 'eintraege.dart';
+import '../einstellungen.dart';
+import '../modell.dart';
+import '../steuerung.dart';
+import '../tv_api.dart';
+import '../tv_modus.dart';
+import '../wiedergabe.dart';
+import 'einstellungen_seite.dart';
+import 'ferien.dart';
+import 'sender.dart';
 
-/// Die App nach der Anmeldung. Das Geruest aus rosenweg_basis legt die
-/// Bereiche ([GeruestZiel]) auf dem Handy unten und am Desktop (ab 840 px,
-/// Stationen, Laptops) links als Leiste ab; der Inhalt bleibt am Desktop
-/// mittig begrenzt.
-///
-/// Hier die eigenen Bereiche eintragen. Die Vorlage zeigt drei: eine
-/// Uebersicht, "Einträge" (Bausteine Liste, Formular, Rechte – siehe
-/// eintraege.dart) und "Mein Konto" (GET /api/auth/me, als Beispiel fuer
-/// einen API-Aufruf mit Laden, Fehler und Nochmals).
-class Haupt extends StatelessWidget {
-  const Haupt({super.key, required this.sitzung});
+/// Die App nach der Anmeldung: Sender, Ferien-Zugaenge (nicht auf geteilten
+/// Telefonen) und Einstellungen. Das Geruest aus rosenweg_basis legt die
+/// Bereiche auf dem Handy unten und am Desktop und Fernseher links ab.
+class Haupt extends StatefulWidget {
+  const Haupt({super.key, required this.sitzung, this.dienste});
   final RosenwegSitzung sitzung;
+
+  /// Nur fuer Tests und die Attrappe; sonst echte Dienste.
+  final TvDienste? dienste;
+
+  @override
+  State<Haupt> createState() => _HauptState();
+}
+
+class _HauptState extends State<Haupt> {
+  TvDienste? _dienste;
+  TvModell? _modell;
+  Object? _fehler;
+
+  @override
+  void initState() {
+    super.initState();
+    _vorbereiten();
+  }
+
+  Future<void> _vorbereiten() async {
+    try {
+      var d = widget.dienste;
+      if (d == null) {
+        final e = TvEinstellungen(await AppSpeicher.app());
+        await e.laden();
+        d = TvDienste(
+          api: TvApi(widget.sitzung.api, apiBasis: widget.sitzung.app.konfig.api),
+          einstellungen: e,
+          wiedergabeBauen: MediaKitWiedergabe.new,
+        );
+      }
+      final m = TvModell(d);
+      if (!mounted) return;
+      setState(() {
+        _dienste = d;
+        _modell = m;
+      });
+      m.laden();
+    } catch (e) {
+      if (mounted) setState(() => _fehler = e);
+    }
+  }
+
+  @override
+  void dispose() {
+    _modell?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final sitzung = widget.sitzung;
     final app = sitzung.app;
-    return RosenwegGeruest(
-      titel: Text(app.name),
-      logo: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Image.asset('assets/logo/rosenweg-tv-klein.png', semanticLabel: 'Logo'),
+    final d = _dienste, m = _modell;
+    return TvRahmen(
+      child: RosenwegGeruest(
+        titel: Text(app.name),
+        logo: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Image.asset('assets/logo/rosenweg-tv-klein.png', semanticLabel: 'Logo'),
+        ),
+        aktionen: [_Menue(sitzung: sitzung)],
+        // Die Liste braucht Breite fuer Logo, Titel und Programm: am Fernseher gross
+        maxBreite: TvModus.fernseher ? 1100 : RosenwegInhalt.standardBreite,
+        ziele: [
+          GeruestZiel(
+            titel: 'Sender',
+            symbol: Icons.tv_outlined,
+            gewaehltSymbol: Icons.tv,
+            seite: (_) => _fehler != null
+                ? FehlerAnzeige(text: fehlerText(_fehler!))
+                : d == null || m == null
+                    ? const LadeAnzeige()
+                    : SenderSeite(sitzung: sitzung, dienste: d, modell: m),
+          ),
+          // Auf geteilten Telefonen keine Ferien-Zugaenge (Entscheid Stefan 28.11.2026)
+          if (!sitzung.geteiltesTelefon)
+            GeruestZiel(
+              titel: 'Ferien',
+              symbol: Icons.luggage_outlined,
+              gewaehltSymbol: Icons.luggage,
+              seite: (_) => d == null ? const LadeAnzeige() : FerienSeite(dienste: d),
+            ),
+          GeruestZiel(
+            titel: 'Einstellungen',
+            symbol: Icons.settings_outlined,
+            gewaehltSymbol: Icons.settings,
+            seite: (_) => d == null || m == null ? const LadeAnzeige() : EinstellungenSeite(sitzung: sitzung, dienste: d, modell: m),
+          ),
+        ],
       ),
-      aktionen: [_Menue(sitzung: sitzung)],
-      ziele: [
-        GeruestZiel(
-          titel: 'Übersicht',
-          symbol: Icons.home_outlined,
-          gewaehltSymbol: Icons.home,
-          seite: (_) => UebersichtSeite(sitzung: sitzung),
-        ),
-        GeruestZiel(
-          titel: 'Einträge',
-          symbol: Icons.list_alt_outlined,
-          gewaehltSymbol: Icons.list_alt,
-          seite: (_) => EintraegeSeite(sitzung: sitzung),
-        ),
-        GeruestZiel(
-          titel: 'Mein Konto',
-          symbol: Icons.person_outline,
-          gewaehltSymbol: Icons.person,
-          seite: (_) => KontoSeite(api: sitzung.api),
-        ),
-      ],
     );
   }
 }
@@ -78,84 +140,4 @@ class _Menue extends StatelessWidget {
           if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
         ],
       );
-}
-
-class UebersichtSeite extends StatelessWidget {
-  const UebersichtSeite({super.key, required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text('Willkommen${sitzung.name != null ? ', ${sitzung.name}' : ''}',
-              style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 8),
-          Text(sitzung.app.beschreibung),
-          const SizedBox(height: 16),
-          const Hinweis('Hier kommt der Inhalt der App hin. Seiten in lib/seiten/, '
-              'API-Aufrufe über sitzung.api, Vorführdaten in lib/attrappe.dart.'),
-        ],
-      );
-}
-
-/// Beispiel fuer einen API-Aufruf: laden, Fehler mit "Nochmals", Inhalt.
-class KontoSeite extends StatefulWidget {
-  const KontoSeite({super.key, required this.api});
-  final RosenwegApi api;
-
-  @override
-  State<KontoSeite> createState() => _KontoSeiteState();
-}
-
-class _KontoSeiteState extends State<KontoSeite> {
-  Map<String, dynamic>? _ich;
-  Object? _fehler;
-
-  @override
-  void initState() {
-    super.initState();
-    _laden();
-  }
-
-  Future<void> _laden() async {
-    setState(() {
-      _fehler = null;
-      _ich = null;
-    });
-    try {
-      final j = await widget.api.objekt('/api/auth/me');
-      final u = j['user'];
-      if (mounted) setState(() => _ich = u is Map<String, dynamic> ? u : j);
-    } catch (e) {
-      if (mounted) setState(() => _fehler = e);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_fehler != null) return FehlerAnzeige(text: '$_fehler', nochmals: _laden);
-    final ich = _ich;
-    if (ich == null) return const LadeAnzeige();
-    final gruppen = (ich['groups'] as List?)?.join(', ') ?? '';
-    return RefreshIndicator(
-      onRefresh: _laden,
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Abschnitt(
-            titel: 'Angemeldet als',
-            symbol: Icons.badge_outlined,
-            kind: Column(
-              children: [
-                ListTile(title: const Text('Name'), subtitle: Text('${ich['name'] ?? '–'}')),
-                ListTile(title: const Text('E-Mail'), subtitle: Text('${ich['email'] ?? '–'}')),
-                if (gruppen.isNotEmpty) ListTile(title: const Text('Gruppen'), subtitle: Text(gruppen)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
