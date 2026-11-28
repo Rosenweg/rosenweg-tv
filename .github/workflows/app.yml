@@ -73,5 +73,5 @@ jobs:
       WINDOWS_ZERTIFIKAT_PFX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.WINDOWS_ZERTIFIKAT_PFX || '' }}
       WINDOWS_ZERTIFIKAT_PASSWORT: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.WINDOWS_ZERTIFIKAT_PASSWORT || '' }}
       # GitHub App "Rosenweg Pakete" (nur os-stationen), fuer stationen_seite
-      PAKETE_APP_ID: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.PAKETE_APP_ID || '' }}
-      PAKETE_APP_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.PAKETE_APP_KEY || '' }}
+      PAKETE_APP_ID: ${{ secrets.PAKETE_APP_ID }}
+      PAKETE_APP_KEY: ${{ secrets.PAKETE_APP_KEY }}
