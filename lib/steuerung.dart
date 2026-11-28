@@ -136,6 +136,7 @@ class TvSteuerung extends ChangeNotifier {
     final wege = wegeFuer(s, imHaus: haus, udpxyErreichbar: udp, wahl: e.weg, qualitaet: e.qualitaet);
 
     var ohneBild = false;
+    var hevcOhneBild = false;
     Object? apiFehler;
     for (final w in wege) {
       if (mein != _lauf) return;
@@ -151,7 +152,10 @@ class TvSteuerung extends ChangeNotifier {
         _stabil = Timer(const Duration(minutes: 1), () => _neu = 0);
         return;
       }
-      if (r is OhneBild) ohneBild = true;
+      if (r is OhneBild) {
+        ohneBild = true;
+        if (r.codec == 'hevc' || (r.codec == null && w == WegArt.streamerHevc)) hevcOhneBild = true;
+      }
       if (r is _ApiFehler) apiFehler = r.fehler;
       Protokoll.schreiben('TV: ${s.name} ${w.name} fehlgeschlagen', r is WiedergabeFehler ? r.text : r.runtimeType);
     }
@@ -159,17 +163,17 @@ class TvSteuerung extends ChangeNotifier {
     if (mein != _lauf) return;
     _setze(() {
       phase = TvPhase.fehler;
-      fehler = fehlerSatz(ohneBild: ohneBild, apiFehler: apiFehler);
+      fehler = fehlerSatz(ohneBild: ohneBild, hevc: hevcOhneBild, apiFehler: apiFehler);
     });
   }
 
   /// Der Satz fuer die Person, wenn kein Weg ging.
   @visibleForTesting
-  static String fehlerSatz({required bool ohneBild, Object? apiFehler}) {
+  static String fehlerSatz({required bool ohneBild, bool hevc = false, Object? apiFehler}) {
     if (ohneBild) {
-      return 'Bei diesem Sender kommt der Ton, aber kein Bild: Dieses Gerät kann das Video nicht darstellen '
-          '(meist HEVC ohne Hardware-Unterstützung). Wähle in den Einstellungen «Sparsam (720p)» '
-          'oder schaue auf einem anderen Gerät.';
+      return 'Bei diesem Sender kommt der Ton, aber kein Bild: Dieses Gerät kann das Video nicht darstellen'
+          '${hevc ? ' (HEVC ohne Hardware-Unterstützung)' : ''}. '
+          '${hevc ? 'Wähle in den Einstellungen «Sparsam (720p)» oder schaue' : 'Schaue'} auf einem anderen Gerät.';
     }
     if (apiFehler != null) return fehlerText(apiFehler);
     return 'Dieser Sender lässt sich gerade nicht abspielen. Prüfe die Internetverbindung; '
