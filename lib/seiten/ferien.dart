@@ -13,8 +13,7 @@ import '../tv_api.dart';
 /// (wie tv.html "Externer Zugriff / Ferien-Playlist"): Zugang erstellen,
 /// Adresse kopieren, QR-Code, verlaengern (30 Tage), loeschen. Die Zugaenge
 /// gelten fuer fremde Player; die App selbst schaut unterwegs angemeldet
-/// ueber den Streamer und braucht keinen. Auf geteilten Telefonen gibt es
-/// diese Seite nicht.
+/// ueber den Streamer und braucht keinen.
 class FerienSeite extends StatefulWidget {
   const FerienSeite({super.key, required this.dienste});
   final TvDienste dienste;

@@ -270,11 +270,10 @@ void main() {
       expect(find.textContaining('Kamera'), findsOneWidget);
     });
 
-    testWidgets('geteiltes Telefon: keine Ferien-Zugaenge, kein Abmelden', (t) async {
-      final z = await zeigen(t, const Size(412, 860), geteilt: true);
-      expect(find.text('Ferien'), findsNothing);
+    testWidgets('geteiltes Telefon: Ferien-Zugaenge wie am eigenen Geraet, kein Abmelden', (t) async {
+      await zeigen(t, const Size(412, 860), geteilt: true);
+      expect(find.text('Ferien'), findsOneWidget);
       expect(find.text('Einstellungen'), findsOneWidget);
-      expect(z.attrappe.anfragen.any((r) => r.pfad.contains('extern')), isFalse);
       await t.tap(find.byTooltip('Mehr'));
       await t.pumpAndSettle();
       expect(find.text('Abmelden'), findsNothing);
@@ -306,12 +305,12 @@ void main() {
       expect(find.byType(Testbild), findsNothing);
     });
 
-    testWidgets('Kindersicherung auf dem geteilten Telefon: nur Technik/Praesident stellt sie ein', (t) async {
+    testWidgets('Kindersicherung auf dem geteilten Telefon: jede angemeldete Person stellt sie ein', (t) async {
       await zeigen(t, const Size(412, 860), geteilt: true);
       await t.tap(find.text('Einstellungen'));
       await t.pumpAndSettle();
-      expect(find.textContaining('richtet die Technik'), findsOneWidget);
-      expect(find.text('PIN setzen'), findsNothing);
+      expect(find.textContaining('richtet die Technik'), findsNothing);
+      expect(find.text('PIN setzen'), findsOneWidget);
     });
   });
 
