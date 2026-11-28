@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Eintrag fuer das App-Register (Rosenweg/Website apps-register.json, Abschnitt 'apps', Schluessel = 'app'). Erst damit nimmt die Anlage Releases dieses Repos an. Logo: assets/logo/rosenweg-tv-192.png nach www img/apps/rosenweg-tv.png.",
+  "app": "tv",
+  "name": "Rosenweg TV",
+  "repo": "Rosenweg/rosenweg-tv",
+  "paket": "ch.rosenweg4303.tv",
+  "logo": "/img/apps/rosenweg-tv.png",
+  "reihenfolge": 100,
+  "text": "Fernsehen im Rosenweg: Sender, Programm (Jetzt/Danach), im Haus direkt, unterwegs über den Streamer.",
+  "fuer": "",
+  "technik": false
+}

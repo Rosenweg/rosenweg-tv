@@ -1,0 +1,4 @@
+#!/bin/sh
+# Startet Rosenweg TV aus /opt/rosenweg-tv (Flutter-Buendel sucht data/
+# und lib/ neben der echten Programmdatei; wie rosenweg-profil, rosenweg-vm).
+exec /opt/rosenweg-tv/rosenweg_tv "$@"

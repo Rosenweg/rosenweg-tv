@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rosenweg TV
+Comment=Fernsehen im Rosenweg: Sender, Programm (Jetzt/Danach), im Haus direkt, unterwegs über den Streamer.
+Exec=rosenweg-tv
+# Name im Symbol-Thema (hicolor), kein Pfad.
+Icon=rosenweg-tv
+Terminal=false
+# Dateiname = GTK-Anwendungskennung (APPLICATION_ID in linux/CMakeLists.txt).
+StartupWMClass=ch.rosenweg4303.tv
+# Kategorie "Rosenweg" im Startmenue der Stationen (os-stationen 60-programme.sh)
+Categories=Office;Utility;
+Keywords=Rosenweg;
