@@ -8,8 +8,6 @@ import '../steuerung.dart';
 import 'pin.dart';
 
 /// Weg und Qualitaet, dazu die Kindersicherung (PIN je Geraet, lokal).
-/// Auf einem geteilten Telefon aendert nur Technik/Praesident die
-/// Kindersicherung; die PIN gilt dann fuer das Telefon, nicht fuer die Person.
 class EinstellungenSeite extends StatefulWidget {
   const EinstellungenSeite({super.key, required this.sitzung, required this.dienste, required this.modell});
   final RosenwegSitzung sitzung;
@@ -21,7 +19,6 @@ class EinstellungenSeite extends StatefulWidget {
 }
 
 class _EinstellungenSeiteState extends State<EinstellungenSeite> {
-  bool? _darfSperre;
   bool? _imHaus;
 
   TvEinstellungen get _e => widget.dienste.einstellungen;
@@ -34,21 +31,12 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
   }
 
   Future<void> _pruefen() async {
-    var darf = true;
-    if (widget.sitzung.geteiltesTelefon) {
-      try {
-        darf = (await widget.sitzung.rechte.laden()).alles;
-      } catch (_) {
-        darf = false;
-      }
-    }
     bool? haus;
     try {
       haus = await widget.dienste.imHaus();
     } catch (_) {}
     if (mounted) {
       setState(() {
-        _darfSperre = darf;
         _imHaus = haus;
       });
     }
@@ -79,7 +67,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: Listenable.merge([_e, widget.modell]),
         builder: (context, _) {
-          final darf = _darfSperre ?? true;
           return ListView(padding: const EdgeInsets.all(16), children: [
             Abschnitt(
               titel: 'Wo und wie du schaust',
@@ -119,12 +106,7 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
               symbol: Icons.child_care,
               erklaerung: 'Optional: eine PIN für Sender und Gruppen. Sie gilt nur auf diesem Gerät und wird nirgends sonst gespeichert.',
               kind: Column(children: [
-                if (!darf)
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Hinweis('Auf diesem geteilten Telefon richtet die Technik die Kindersicherung ein.'),
-                  ),
-                if (darf) ...[
+                ...[
                   ListTile(
                     leading: Icon(_e.pinGesetzt ? Icons.lock : Icons.lock_open),
                     title: Text(_e.pinGesetzt ? 'PIN ändern' : 'PIN setzen'),

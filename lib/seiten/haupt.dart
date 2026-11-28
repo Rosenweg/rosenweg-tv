@@ -12,8 +12,7 @@ import 'einstellungen_seite.dart';
 import 'ferien.dart';
 import 'sender.dart';
 
-/// Die App nach der Anmeldung: Sender, Ferien-Zugaenge (nicht auf geteilten
-/// Telefonen) und Einstellungen. Das Geruest aus rosenweg_basis legt die
+/// Die App nach der Anmeldung: Sender, Ferien-Zugaenge und Einstellungen. Das Geruest aus rosenweg_basis legt die
 /// Bereiche auf dem Handy unten und am Desktop und Fernseher links ab.
 class Haupt extends StatefulWidget {
   const Haupt({super.key, required this.sitzung, this.dienste});
@@ -93,14 +92,12 @@ class _HauptState extends State<Haupt> {
                     ? const LadeAnzeige()
                     : SenderSeite(sitzung: sitzung, dienste: d, modell: m),
           ),
-          // Auf geteilten Telefonen keine Ferien-Zugaenge (Entscheid Stefan 28.11.2026)
-          if (!sitzung.geteiltesTelefon)
-            GeruestZiel(
-              titel: 'Ferien',
-              symbol: Icons.luggage_outlined,
-              gewaehltSymbol: Icons.luggage,
-              seite: (_) => d == null ? const LadeAnzeige() : FerienSeite(dienste: d),
-            ),
+          GeruestZiel(
+            titel: 'Ferien',
+            symbol: Icons.luggage_outlined,
+            gewaehltSymbol: Icons.luggage,
+            seite: (_) => d == null ? const LadeAnzeige() : FerienSeite(dienste: d),
+          ),
           GeruestZiel(
             titel: 'Einstellungen',
             symbol: Icons.settings_outlined,
