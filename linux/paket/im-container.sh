@@ -58,6 +58,7 @@ if [ "${RW_BASIS_ARBEITSSTAND:-0}" = 1 ]; then
 else
     REF="$(sed -n '/rosenweg-basis.git/,/ref:/s/^[[:space:]]*ref:[[:space:]]*\([^[:space:]]*\).*/\1/p' pubspec.yaml)"
     [ -n "$REF" ] || { echo "FEHLER: ref der Basis nicht in pubspec.yaml" >&2; exit 1; }
+    [[ "$REF" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "FEHLER: ungültiger ref der Basis: $REF" >&2; exit 1; }
     git -C "$BASIS" rev-parse -q --verify "$REF^{commit}" >/dev/null || git -C "$BASIS" fetch -q --tags origin
     git -C "$BASIS" archive --format=tar.gz -o "$T/basis.tar.gz" "$REF"
     BSTAND="$REF"
@@ -84,6 +85,10 @@ ssh "$KNOTEN" "pct exec $CTID -- rm -rf $B \
          bash $B/rosenweg-tv/linux/paket/bauen.sh"
 
 DATEI="$(ssh "$KNOTEN" "pct exec $CTID -- cat $B/rosenweg-tv/linux/paket/out/DATEI")"
+# Dateiname kommt aus dem Container: nur ein erwartetes .deb zulassen (sonst Befehle auf dem Knoten einschleusbar)
+PAKET="$(sed -n 's/^PAKET=//p' "$HIER/bauen.sh")"
+[[ "$PAKET" =~ ^[a-z0-9-]+$ ]] || { echo "FEHLER: Paketname nicht aus bauen.sh lesbar" >&2; exit 1; }
+[[ "$DATEI" =~ ^${PAKET}_[0-9A-Za-z.+~-]+_amd64\.deb$ ]] || { echo "FEHLER: unerwarteter Paketname vom Container" >&2; exit 1; }
 mkdir -p "$HIER/out"
 ssh "$KNOTEN" "pct pull $CTID $B/rosenweg-tv/linux/paket/out/$DATEI $ZW/$DATEI"
 scp -q "$KNOTEN:$ZW/$DATEI" "$HIER/out/$DATEI"
