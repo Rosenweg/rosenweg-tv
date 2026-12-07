@@ -103,6 +103,21 @@ void main() {
     expect(await s.karte!.zugangsToken(), 'rw_app_h');
   });
 
+  testWidgets('Nach Neustart der App (Home-Taste) bleibt der Fernseher angemeldet', (t) async {
+    t.view.physicalSize = const Size(1920, 1080);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final server = _Server()..bestaetigt = true;
+    final s = sitzung(server);
+    await t.pumpWidget(MaterialApp(home: TvAnmeldung(sitzung: s)));
+    await laufen(t, 2500);
+    expect(s.phase, Phase.bereit);
+    // Neue Sitzung, gleicher Speicher (wie nach dem Neustart der App)
+    final neu = sitzung(server);
+    await t.runAsync(neu.starten);
+    expect(neu.phase, Phase.bereit);
+  });
+
   testWidgets('Abgelehnt: Meldung und „Neuen Code holen“ (Fernbedienung: hat den Fokus)', (t) async {
     t.view.physicalSize = const Size(1920, 1080);
     t.view.devicePixelRatio = 2;
