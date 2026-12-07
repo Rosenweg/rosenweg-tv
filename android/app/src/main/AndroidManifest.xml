@@ -43,6 +43,11 @@
         </activity>
         <!-- Ruecksprung der Anmeldung (ch.rosenweg4303.tv:/anmeldung) bringt
              rosenweg_basis mit (RuecksprungActivity, Schema = applicationId). -->
+        <!-- Impeller (Vulkan) zeigt das media_kit-Video auf der SHIELD nicht
+             (Ton laeuft, Bild schwarz): Android rendert mit Skia/OpenGL. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
