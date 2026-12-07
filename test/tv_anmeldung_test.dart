@@ -14,6 +14,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 import 'package:rosenweg_tv/app.dart';
 import 'package:rosenweg_tv/seiten/tv_anmeldung.dart';
+import 'package:rosenweg_tv/tv_modus.dart';
 
 /// Server (Website api/routes/app-karte.js), nur „Mit dem Handy anmelden“.
 class _Server {
@@ -63,6 +64,21 @@ void main() {
     final s = sitzung(_Server());
     expect(s.android, isNull);
     expect(s.karte, isNotNull);
+  });
+
+  testWidgets('Fernseher (Schrift 125 %): Kachel ganz sichtbar, QR mittig im weissen Feld', (t) async {
+    t.view.physicalSize = const Size(1920, 1080);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(home: TvRahmen(fernseher: true, child: TvAnmeldung(sitzung: sitzung(_Server())))));
+    await laufen(t, 300);
+    expect(t.takeException(), isNull); // nichts uebergelaufen
+    expect(t.getRect(find.textContaining('gültig noch')).bottom, lessThanOrEqualTo(540 - 24), reason: 'Countdown abgeschnitten');
+    final qr = t.getRect(find.byType(QrImageView));
+    final weiss = t.getRect(find.ancestor(of: find.byType(QrImageView), matching: find.byType(Container)).first);
+    expect((qr.center - weiss.center).distance, lessThan(1)); // mittig
+    expect(weiss.width / qr.width, closeTo(254 / 230, 0.01)); // nur der Rand, nicht gestreckt
+    expect(qr.width, greaterThan(160)); // auch verkleinert gut scannbar
   });
 
   testWidgets('QR und Code erscheinen; auf dem Handy bestätigt → angemeldet', (t) async {
