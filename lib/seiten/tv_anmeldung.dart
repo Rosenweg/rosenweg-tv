@@ -142,11 +142,12 @@ class _TvAnmeldungZustand extends State<TvAnmeldung> {
             backgroundColor: f.grund,
             body: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 24),
                 child: Row(children: [
-                  Expanded(child: _links(f)),
+                  // Beide Seiten schrumpfen notfalls als Ganzes (TV-Schrift 125 %, Overscan)
+                  Expanded(child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: 760, child: _links(f))))),
                   const SizedBox(width: 48),
-                  SizedBox(width: 380, child: Center(child: SingleChildScrollView(child: _rechts(f)))),
+                  SizedBox(width: 380, child: Center(child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: 380, child: _rechts(f))))),
                 ]),
               ),
             ),
@@ -154,14 +155,12 @@ class _TvAnmeldungZustand extends State<TvAnmeldung> {
         },
       );
 
-  Widget _links(AnmeldePalette f) => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+  Widget _links(AnmeldePalette f) => Column(mainAxisSize: MainAxisSize.min, children: [
         Text('${appAngaben.name} · zum Benutzen anmelden',
             textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
-        Flexible(
-          child: Image.asset('assets/anmeldung/rosenweg-siegel.webp',
-              package: 'rosenweg_basis', width: 220, height: 220, filterQuality: FilterQuality.medium, semanticLabel: 'Rosenweg'),
-        ),
+        Image.asset('assets/anmeldung/rosenweg-siegel.webp',
+            package: 'rosenweg_basis', width: 200, height: 200, filterQuality: FilterQuality.medium, semanticLabel: 'Rosenweg'),
         const SizedBox(height: 24),
         Text(
           _fertig
@@ -191,17 +190,20 @@ class _TvAnmeldungZustand extends State<TvAnmeldung> {
       final rest = c.bis.difference(DateTime.now());
       final m = rest.inMinutes, s = rest.inSeconds % 60;
       teile.addAll([
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-          child: QrImageView(
-              key: const ValueKey('tv-anmelde-qr'), data: c.adresse, size: 260, padding: EdgeInsets.zero, semanticsLabel: 'Anmelde-QR für das Handy'),
+        // Weisses Feld genau um den Code, nicht ueber die ganze Breite gestreckt
+        Center(
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+            child: QrImageView(
+                key: const ValueKey('tv-anmelde-qr'), data: c.adresse, size: 230, padding: EdgeInsets.zero, semanticsLabel: 'Anmelde-QR für das Handy'),
+          ),
         ),
         const SizedBox(height: 16),
         SelectableText(c.benutzerCode,
             key: const ValueKey('tv-anmelde-code'),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.bold, letterSpacing: 3, fontFamily: 'monospace')),
+            style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold, letterSpacing: 3, fontFamily: 'monospace')),
         const SizedBox(height: 6),
         Text(_ohneSchema(c.adresse), textAlign: TextAlign.center, style: TextStyle(color: f.hell, fontSize: 15)),
         const SizedBox(height: 6),
