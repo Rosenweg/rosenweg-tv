@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
+import 'package:rosenweg_tv/wiedergabe.dart';
 import 'package:rosenweg_tv/attrappe.dart';
 import 'package:rosenweg_tv/daten.dart';
 import 'package:rosenweg_tv/einstellungen.dart';
@@ -12,6 +13,12 @@ const _s = Sender(id: 'a-b', name: 'Test', gruppe: 'G', udpxyUrl: 'http://192.0.
 const _ohneUdp = Sender(id: 'a-c', name: 'Test2', gruppe: 'G');
 
 void main() {
+  test('Rohstrom von udpxy erkennen (kurze Analyse nur dort)', () {
+    expect(MediaKitWiedergabe.istUdpxy('http://100.64.9.24:4022/udp/233.50.230.80:5000'), isTrue);
+    expect(MediaKitWiedergabe.istUdpxy('https://www.rosenweg4303.ch/tv-stream/abc/index.m3u8?t=x'), isFalse);
+    expect(MediaKitWiedergabe.istUdpxy('kaputt'), isFalse);
+  });
+
   setUpAll(() => Protokoll.nurKonsole = true);
 
   group('Wegwahl', () {
