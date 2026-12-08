@@ -223,8 +223,34 @@ class MediaKitWiedergabe implements Wiedergabe {
         } catch (_) {}
       }
     }
+    await _analyseFuer(url);
     await _player.open(Media(url), play: true);
   }
+
+  /// Der Rohstrom von udpxy (`/udp/<gruppe>:<port>`) traegt neben dem Video
+  /// drei Tonspuren, Videotext und Datenspuren. Mit der Vorgabe von libavformat
+  /// (5 s Analyse) kam das erste Bild erst nach 5,5-9 s, laenger als der
+  /// direkte Weg wartet; mit 1 s / 1 MB nach rund 1,2 s (gemessen 08.12.2026
+  /// mit ffmpeg gegen udpxy, SRF 1). Fuer den Streamer gilt die Vorgabe (0).
+  Future<void> _analyseFuer(String url) async {
+    final p = _player.platform;
+    if (p is! NativePlayer) return;
+    final roh = istUdpxy(url);
+    for (final e in {
+      'demuxer-lavf-analyzeduration': roh ? '1' : '0',
+      'demuxer-lavf-probesize': roh ? '1000000' : '0',
+    }.entries) {
+      try {
+        await p.setProperty(e.key, e.value);
+      } catch (x) {
+        Protokoll.schreiben('mpv: ${e.key} nicht gesetzt', x);
+      }
+    }
+  }
+
+  /// Rohstrom von udpxy (direkter Weg im Haus)?
+  @visibleForTesting
+  static bool istUdpxy(String url) => Uri.tryParse(url)?.path.startsWith('/udp/') ?? false;
 
   @override
   Future<void> stoppen() async {
