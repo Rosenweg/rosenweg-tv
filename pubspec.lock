@@ -605,6 +605,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  listen:
+    dependency: transitive
+    description:
+      name: listen
+      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   logging:
     dependency: transitive
     description:
@@ -985,11 +993,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "v0.12.3"
-      resolved-ref: "6655b46c3b0ec26ca809f4f08eb46109fef1fe34"
+      ref: "v0.13.0"
+      resolved-ref: f8c0ec7f5f57969df4b573cb6e727f969e25afc7
       url: "https://github.com/Rosenweg/rosenweg-basis.git"
     source: git
-    version: "0.12.3"
+    version: "0.13.0"
   rxdart:
     dependency: transitive
     description:
