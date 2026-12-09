@@ -84,7 +84,9 @@ void main() {
     await t.tap(find.text('Ferien'));
     await t.pumpAndSettle();
     await foto(t, 'rosenweg-tv-ferien.png');
-    await t.tap(find.text('Einstellungen'));
+    await t.tap(find.byTooltip('Konto'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('konto-einstellungen')));
     await t.pumpAndSettle();
     await foto(t, 'rosenweg-tv-einstellungen.png');
 
