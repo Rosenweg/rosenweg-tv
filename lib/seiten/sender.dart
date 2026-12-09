@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../daten.dart';
@@ -87,11 +88,24 @@ class _SenderSeiteState extends State<SenderSeite> {
           return Column(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: TextField(
-                controller: _suche,
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Sender suchen', border: OutlineInputBorder()),
-                textInputAction: TextInputAction.search,
-                onChanged: (_) => setState(() {}),
+              // Fernbedienung: Auf/Ab verlassen das Suchfeld (sonst bewegt ein
+              // einzeiliges Textfeld nur den Cursor und der Fokus sitzt fest).
+              // Links/Rechts nur bei leerem Feld, sonst bleibt der Cursor bedienbar.
+              child: Shortcuts(
+                shortcuts: {
+                  const SingleActivator(LogicalKeyboardKey.arrowDown): const DirectionalFocusIntent(TraversalDirection.down),
+                  const SingleActivator(LogicalKeyboardKey.arrowUp): const DirectionalFocusIntent(TraversalDirection.up),
+                  if (_suche.text.isEmpty) ...{
+                    const SingleActivator(LogicalKeyboardKey.arrowLeft): const DirectionalFocusIntent(TraversalDirection.left),
+                    const SingleActivator(LogicalKeyboardKey.arrowRight): const DirectionalFocusIntent(TraversalDirection.right),
+                  },
+                },
+                child: TextField(
+                  controller: _suche,
+                  decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Sender suchen', border: OutlineInputBorder()),
+                  textInputAction: TextInputAction.search,
+                  onChanged: (_) => setState(() {}),
+                ),
               ),
             ),
             SizedBox(
