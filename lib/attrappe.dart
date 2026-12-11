@@ -44,17 +44,20 @@ class Attrappe implements Transport {
     ('Radio Testwelle', 'Radio', 'radiotest'),
   ];
 
-  final _tokens = <Map<String, dynamic>>[
+  // Zeiten relativ zu jetzt: ein fester Ablauf liefe irgendwann ab (Vorfuehrung und Tests).
+  late final _tokens = <Map<String, dynamic>>[
     {
       'id': 1,
       'token': 'abcdefghijklmnopqrstuvwx',
       'label': 'Tablet Ferien',
-      'created_at': '2026-11-10T08:00:00Z',
-      'expires_at': '2026-12-10T08:00:00Z',
-      'last_used_at': '2026-11-20T19:30:00Z',
+      'created_at': _vonJetzt(const Duration(days: -10)),
+      'expires_at': _vonJetzt(const Duration(days: 20)),
+      'last_used_at': _vonJetzt(const Duration(days: -2, hours: -12)),
       'revoked': false,
     },
   ];
+
+  String _vonJetzt(Duration d) => jetzt().add(d).toUtc().toIso8601String();
   var _naechsteId = 2;
 
   /// Jetzt als Bezugspunkt fuer das Programm.
