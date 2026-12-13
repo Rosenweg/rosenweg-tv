@@ -13,6 +13,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.13.0
   cupertino_icons: ^1.0.8
   crypto: ^3.0.8
   # Gemeinsame Basis der Rosenweg-Apps: Anmeldung (Karte, QR, Konto, still per
@@ -22,7 +23,7 @@ dependencies:
   rosenweg_basis:
     git:
       url: https://github.com/Rosenweg/rosenweg-basis.git
-      ref: v0.17.0
+      ref: v0.19.0
   media_kit: ^1.2.6
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.7
