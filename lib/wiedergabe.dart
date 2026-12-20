@@ -231,14 +231,16 @@ class MediaKitWiedergabe implements Wiedergabe {
   /// drei Tonspuren, Videotext und Datenspuren. Mit der Vorgabe von libavformat
   /// (5 s Analyse) kam das erste Bild erst nach 5,5-9 s, laenger als der
   /// direkte Weg wartet; mit 1 s / 1 MB nach rund 1,2 s (gemessen 08.12.2026
-  /// mit ffmpeg gegen udpxy, SRF 1). Fuer den Streamer gilt die Vorgabe (0).
+  /// mit ffmpeg gegen udpxy, SRF 1). Fuer den Streamer gilt die Vorgabe von
+  /// libavformat: Analysedauer 0 (= Vorgabe) und probesize 5000000. probesize
+  /// 0 lehnt mpv ab (Minimum 32), dann startet kein Sender (1.0.10).
   Future<void> _analyseFuer(String url) async {
     final p = _player.platform;
     if (p is! NativePlayer) return;
     final roh = istUdpxy(url);
     for (final e in {
       'demuxer-lavf-analyzeduration': roh ? '1' : '0',
-      'demuxer-lavf-probesize': roh ? '1000000' : '0',
+      'demuxer-lavf-probesize': roh ? '1000000' : '5000000',
     }.entries) {
       try {
         await p.setProperty(e.key, e.value);
