@@ -32,7 +32,7 @@ Beschreibung auf. „Läuft“ markiert die laufende Sendung.
 **Im Haus oder unterwegs.** Die App merkt selbst, wo du bist. Im Haus kommen die Sender direkt
 aus dem Hausnetz in voller Qualität. Unterwegs laufen sie über den Streamer (720p, sparsam mit
 den Daten; im Mobilfunk beachten). Geht der direkte Weg nicht, wechselt die App von selbst.
-Unter „Einstellungen“ lässt sich das ändern („Immer über den Streamer“, Qualität „Original“).
+Im Konto-Menü unter „Einstellungen“ lässt sich das ändern („Immer über den Streamer“, Qualität „Original“).
 Zeigt ein Sender nur Ton, kann dein Gerät das Bild nicht darstellen (HEVC ohne Hardware): wähle
 „Sparsam (720p)“.
 
@@ -41,7 +41,7 @@ für fremde Player unterwegs: Zugang erstellen, Adresse kopieren oder als QR-Cod
 um 30 Tage verlängern, löschen. Die Adresse ist wie ein Schlüssel – nicht weitergeben. Die App
 selbst braucht unterwegs keinen Zugang. Auf geteilten Telefonen gibt es diesen Bereich nicht.
 
-**Kindersicherung.** Unter „Einstellungen“ eine PIN setzen (4 bis 8 Ziffern; gilt nur auf diesem
+**Kindersicherung.** Im Konto-Menü unter „Einstellungen“ eine PIN setzen (4 bis 8 Ziffern; gilt nur auf diesem
 Gerät). Danach lassen sich Gruppen sperren; einen einzelnen Sender sperrst du in der Liste mit
 langem Drücken oder im Programm. Gesperrte Sender fragen die PIN. Nach 5 falschen Eingaben
 ruht die Eingabe eine Minute. Auf geteilten Telefonen richtet die Technik die Kindersicherung ein.

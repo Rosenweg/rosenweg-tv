@@ -65,7 +65,8 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Sender'), findsWidgets);
     expect(find.text('Ferien'), findsOneWidget);
-    expect(find.text('Einstellungen'), findsOneWidget);
+    expect(find.text('Einstellungen'), findsNothing, reason: 'Einstellungen stehen im Konto-Menue, nicht unten');
+    expect(find.byTooltip('Konto'), findsOneWidget);
     expect(find.text('Testsender Eins HD'), findsOneWidget);
     expect(find.text('Morgenmagazin'), findsWidgets, reason: 'Jetzt-Sendung');
     expect(find.textContaining('Danach: '), findsWidgets);
@@ -273,9 +274,9 @@ void main() {
     testWidgets('geteiltes Telefon: Ferien-Zugaenge wie am eigenen Geraet, kein Abmelden', (t) async {
       await zeigen(t, const Size(412, 860), geteilt: true);
       expect(find.text('Ferien'), findsOneWidget);
-      expect(find.text('Einstellungen'), findsOneWidget);
-      await t.tap(find.byTooltip('Mehr'));
+      await t.tap(find.byTooltip('Konto'));
       await t.pumpAndSettle();
+      expect(find.text('Einstellungen'), findsOneWidget);
       expect(find.text('Abmelden'), findsNothing);
     });
   });
@@ -307,9 +308,9 @@ void main() {
 
     testWidgets('Kindersicherung auf dem geteilten Telefon: jede angemeldete Person stellt sie ein', (t) async {
       await zeigen(t, const Size(412, 860), geteilt: true);
-      await t.tap(find.text('Einstellungen'));
-      await t.pumpAndSettle();
+      await einstellungenOeffnen(t);
       expect(find.textContaining('richtet die Technik'), findsNothing);
+      await zeile(t, find.text('PIN setzen'));
       expect(find.text('PIN setzen'), findsOneWidget);
     });
   });
@@ -317,8 +318,8 @@ void main() {
   group('Kindersicherung', () {
     testWidgets('PIN setzen, Gruppe sperren, ohne PIN kein Sender, mit PIN frei', (t) async {
       final z = await zeigen(t, const Size(412, 1400));
-      await t.tap(find.text('Einstellungen'));
-      await t.pumpAndSettle();
+      await einstellungenOeffnen(t);
+      await zeile(t, find.text('Kindersicherung ist aus.'));
       expect(find.text('Kindersicherung ist aus.'), findsOneWidget);
       await t.tap(find.text('PIN setzen'));
       await t.pumpAndSettle();
@@ -337,6 +338,8 @@ void main() {
       await t.pumpAndSettle();
       expect(z.einstellungen.gesperrteGruppen, {'Kinder'});
 
+      Navigator.of(t.element(find.byType(RosenwegEinstellungenSeite))).pop();
+      await t.pumpAndSettle();
       await t.tap(find.text('Sender'));
       await t.pumpAndSettle();
       expect(find.byIcon(Icons.lock), findsNWidgets(2));
@@ -372,12 +375,17 @@ void main() {
 
   testWidgets('Einstellungen: Weg und Qualitaet', (t) async {
     final z = await zeigen(t, const Size(412, 860));
-    await t.tap(find.text('Einstellungen'));
-    await t.pumpAndSettle();
+    await einstellungenOeffnen(t);
+    await zeile(t, find.text('Qualität über den Streamer'));
     expect(find.text('Du bist im Haus'), findsOneWidget);
+    await t.tap(find.text('Qualität über den Streamer'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Original (HEVC)'));
     await t.pumpAndSettle();
     expect(z.einstellungen.qualitaet, Qualitaet.original);
+    await zeile(t, find.text('Weg'));
+    await t.tap(find.text('Weg'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Immer über den Streamer'));
     await t.pumpAndSettle();
     expect(z.einstellungen.weg, WegWahl.nurStreamer);
@@ -401,4 +409,20 @@ void main() {
     expect(File('assets/logo/${appAngaben.ordner}-512.png').existsSync(), isTrue);
     expect(File('assets/logo/${appAngaben.ordner}-klein.png').existsSync(), isTrue);
   });
+}
+
+/// Konto-Menue → „Einstellungen“ (Seite der Basis mit den Abschnitten der App).
+Future<void> einstellungenOeffnen(WidgetTester t) async {
+  await t.tap(find.byTooltip('Konto'));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const Key('konto-einstellungen')));
+  await t.pumpAndSettle();
+}
+
+/// Auf der Einstellungsseite bis zur Zeile scrollen (die Abschnitte der App
+/// stehen unter dem Rosenweg-Teil).
+Future<void> zeile(WidgetTester t, Finder f) async {
+  final liste = find.descendant(of: find.byType(RosenwegEinstellungenSeite), matching: find.byType(Scrollable));
+  await t.scrollUntilVisible(f, 200, scrollable: liste.first);
+  await t.pumpAndSettle();
 }

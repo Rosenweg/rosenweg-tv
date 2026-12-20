@@ -36,7 +36,7 @@ Ferien-Zugänge laufen, ist wie heute (API unverändert, `/api/tv/*`).
 | **Player**: Vollbild, Sender wechseln (Wischen, Pfeil, Kanal +/-), Ton aus, Programm | `GET /api/tv/stream-url/:id` (nur ausser Haus) |
 | **Programm** je Sender, 7 Tage, Beschreibung aufklappbar | `GET /api/tv/epg?kanal=<tvg>&von=&bis=` |
 | **Ferien**: Playlist für Smart-TV/VLC/TiviMate, Ferien-Zugänge erstellen, kopieren, QR (lokal), verlängern, löschen. Nicht auf geteilten Telefonen | `/api/tv/extern/*`, `GET /api/tv/playlist.m3u` |
-| **Einstellungen**: Weg (automatisch / immer Streamer), Qualität über den Streamer, Kindersicherung | lokal (`speicher.json`) |
+| **Einstellungen** (Konto-Menü): Weg (automatisch / immer Streamer), Qualität über den Streamer, Kindersicherung | lokal (`speicher.json`) |
 
 Kein Replay, keine Aufnahme, kein Casten (Entscheid Stefan 28.11.2026). Kein
 Technik-Bereich: Streamer-Status und Zugänge anderer gehören in die ISP-Verwaltung.
@@ -117,7 +117,7 @@ Vor dem Commit `pubspec_overrides.yaml` entfernen und `flutter pub get` laufen l
 | Ordner | Inhalt |
 |---|---|
 | `lib/app.dart` | `RosenwegApp`: Kennung `ch.rosenweg4303.tv`, Name, Logo |
-| `lib/seiten/` | die Seiten: Sender, Player, Programm, Ferien, Einstellungen (`RosenwegGeruest`: Handy unten, Desktop und Fernseher links) |
+| `lib/seiten/` | die Seiten: Sender, Player, Programm, Ferien; Einstellungs-Abschnitte für die Einstellungsseite der Basis (`RosenwegGeruest`: Handy unten, Desktop und Fernseher links) |
 | `lib/steuerung.dart`, `lib/weg.dart`, `lib/wiedergabe.dart` | Abspielen: Wegwahl und Rückfall, Abspieler (libmpv über `media_kit`) hinter einer Schnittstelle |
 | `lib/tv_api.dart`, `lib/daten.dart`, `lib/modell.dart` | API-Aufrufe, Modelle, Senderliste mit Jetzt/Danach |
 | `lib/einstellungen.dart` | Weg, Qualität, Kindersicherung (lokal) |

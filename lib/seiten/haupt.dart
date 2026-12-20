@@ -12,7 +12,8 @@ import 'einstellungen_seite.dart';
 import 'ferien.dart';
 import 'sender.dart';
 
-/// Die App nach der Anmeldung: Sender, Ferien-Zugaenge und Einstellungen. Das Geruest aus rosenweg_basis legt die
+/// Die App nach der Anmeldung: Sender und Ferien-Zugaenge; die Einstellungen
+/// stehen im Konto-Menue. Das Geruest aus rosenweg_basis legt die
 /// Bereiche auf dem Handy unten und am Desktop und Fernseher links ab.
 class Haupt extends StatefulWidget {
   const Haupt({super.key, required this.sitzung, this.dienste});
@@ -78,7 +79,9 @@ class _HauptState extends State<Haupt> {
           padding: const EdgeInsets.all(10),
           child: Image.asset('assets/logo/rosenweg-tv-klein.png', semanticLabel: 'Logo'),
         ),
-        aktionen: [_Menue(sitzung: sitzung)],
+        // Konto-Menue der Basis: Einstellungen (Weg, Qualitaet, Kindersicherung), Über, Abmelden
+        sitzung: sitzung,
+        einstellungen: (_) => d == null || m == null ? const [LadeAnzeige()] : tvEinstellungen(dienste: d, modell: m),
         // Die Liste braucht Breite fuer Logo, Titel und Programm: am Fernseher gross
         maxBreite: TvModus.fernseher ? 1100 : RosenwegInhalt.standardBreite,
         ziele: [
@@ -98,43 +101,8 @@ class _HauptState extends State<Haupt> {
             gewaehltSymbol: Icons.luggage,
             seite: (_) => d == null ? const LadeAnzeige() : FerienSeite(dienste: d),
           ),
-          GeruestZiel(
-            titel: 'Einstellungen',
-            symbol: Icons.settings_outlined,
-            gewaehltSymbol: Icons.settings,
-            seite: (_) => d == null || m == null ? const LadeAnzeige() : EinstellungenSeite(sitzung: sitzung, dienste: d, modell: m),
-          ),
         ],
       ),
     );
   }
-}
-
-/// Menue oben rechts: Anmeldung (echter Stand aus der Basis), Ueber, Abmelden.
-/// Auf geteilten Telefonen meldet Rosenweg Geraet ab, dann gibt es den Punkt nicht.
-class _Menue extends StatelessWidget {
-  const _Menue({required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
-        tooltip: 'Mehr',
-        onSelected: (w) async {
-          switch (w) {
-            case 'anmeldung':
-              await zeigeAnmeldung(context, sitzung);
-            case 'ueber':
-              await zeigeUeber(context, sitzung.app);
-            case 'abmelden':
-              if (await frage(context, 'Abmelden?', 'Danach musst du dich neu anmelden.', ja: 'Abmelden')) {
-                await sitzung.abmelden();
-              }
-          }
-        },
-        itemBuilder: (_) => [
-          PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${sitzung.name ?? 'angemeldet'}')),
-          PopupMenuItem(value: 'ueber', child: Text('Über ${sitzung.app.name}')),
-          if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
-        ],
-      );
 }
