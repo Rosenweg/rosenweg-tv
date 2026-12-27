@@ -48,13 +48,13 @@ class _WegAbschnittState extends State<WegAbschnitt> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: _e,
         builder: (context, _) => EinstellungsAbschnitt(
-          titel: 'Wo und wie du schaust',
+          titel: 'Wo und wie Sie schauen',
           symbol: Icons.router_outlined,
           zeilen: [
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(_imHaus == true ? Icons.home : Icons.public),
-              title: Text(_imHaus == null ? 'Netz wird geprüft …' : _imHaus! ? 'Du bist im Haus' : 'Du bist unterwegs'),
+              title: Text(_imHaus == null ? 'Netz wird geprüft …' : _imHaus! ? 'Sie sind im Haus' : 'Sie sind unterwegs'),
               subtitle: Text(_imHaus == true
                   ? 'Die Sender kommen direkt aus dem Hausnetz, in voller Qualität.'
                   : 'Die Sender kommen über den Streamer; das braucht Daten (Mobilfunk beachten).'),
@@ -124,7 +124,7 @@ class KindersicherungAbschnitt extends StatelessWidget {
               const Padding(
                 padding: EdgeInsets.fromLTRB(0, 12, 0, 4),
                 child: Text('Gesperrte Gruppen: wer sie schauen will, gibt die PIN ein. '
-                    'Einen einzelnen Sender sperrst du in der Liste mit langem Drücken oder im Programm.'),
+                    'Einen einzelnen Sender sperren Sie in der Liste mit langem Drücken oder im Programm.'),
               ),
               for (final g in modell.gruppen)
                 EinstellungsSchalter(

@@ -130,9 +130,9 @@ class _FerienSeiteState extends State<FerienSeite> {
         Abschnitt(
           titel: 'Ferien-Zugänge',
           symbol: Icons.luggage_outlined,
-          erklaerung: 'Damit schaust du unterwegs in einem fremden Player (TiviMate, VLC). '
+          erklaerung: 'Damit schauen Sie unterwegs in einem fremden Player (TiviMate, VLC). '
               'Jeder Zugang gilt 30 Tage und lässt sich verlängern. Die Adresse ist wie ein Schlüssel: nicht weitergeben. '
-              'In dieser App brauchst du keinen Zugang, sie schaut unterwegs angemeldet über den Streamer.',
+              'In dieser App brauchen Sie keinen Zugang, sie schaut unterwegs angemeldet über den Streamer.',
           kind: Column(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),

@@ -39,7 +39,7 @@ class _PinFrageState extends State<_PinFrage> {
   Future<void> _pruefen() async {
     final warte = widget.e.wartezeit;
     if (warte != null) {
-      setState(() => _fehler = 'Zu viele falsche Eingaben. Warte noch ${warte.inSeconds + 1} Sekunden.');
+      setState(() => _fehler = 'Zu viele falsche Eingaben. Bitte noch ${warte.inSeconds + 1} Sekunden warten.');
       return;
     }
     setState(() => _prueft = true);
@@ -53,7 +53,7 @@ class _PinFrageState extends State<_PinFrage> {
     setState(() {
       _prueft = false;
       _text.clear();
-      _fehler = w != null ? 'Zu viele falsche Eingaben. Warte ${w.inSeconds + 1} Sekunden.' : 'Die PIN stimmt nicht.';
+      _fehler = w != null ? 'Zu viele falsche Eingaben. Bitte ${w.inSeconds + 1} Sekunden warten.' : 'Die PIN stimmt nicht.';
     });
   }
 
