@@ -377,7 +377,7 @@ void main() {
     final z = await zeigen(t, const Size(412, 860));
     await einstellungenOeffnen(t);
     await zeile(t, find.text('Qualität über den Streamer'));
-    expect(find.text('Du bist im Haus'), findsOneWidget);
+    expect(find.text('Sie sind im Haus'), findsOneWidget);
     await t.tap(find.text('Qualität über den Streamer'));
     await t.pumpAndSettle();
     await t.tap(find.text('Original (HEVC)'));

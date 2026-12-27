@@ -29,11 +29,11 @@ Steuerkreuz den Fokus), Zurück oder Esc geht zur Liste, M schaltet den Ton aus.
 **Programm.** Die Sendungen der nächsten 7 Tage, nach Tagen gegliedert; antippen klappt die
 Beschreibung auf. „Läuft“ markiert die laufende Sendung.
 
-**Im Haus oder unterwegs.** Die App merkt selbst, wo du bist. Im Haus kommen die Sender direkt
+**Im Haus oder unterwegs.** Die App merkt selbst, wo Sie sind. Im Haus kommen die Sender direkt
 aus dem Hausnetz in voller Qualität. Unterwegs laufen sie über den Streamer (720p, sparsam mit
 den Daten; im Mobilfunk beachten). Geht der direkte Weg nicht, wechselt die App von selbst.
 Im Konto-Menü unter „Einstellungen“ lässt sich das ändern („Immer über den Streamer“, Qualität „Original“).
-Zeigt ein Sender nur Ton, kann dein Gerät das Bild nicht darstellen (HEVC ohne Hardware): wähle
+Zeigt ein Sender nur Ton, kann Ihr Gerät das Bild nicht darstellen (HEVC ohne Hardware): Wählen Sie
 „Sparsam (720p)“.
 
 **Ferien.** Playlist für Smart-TV, VLC oder TiviMate (läuft nur im Hausnetz) und Ferien-Zugänge
@@ -42,7 +42,7 @@ um 30 Tage verlängern, löschen. Die Adresse ist wie ein Schlüssel – nicht w
 selbst braucht unterwegs keinen Zugang. Auf geteilten Telefonen gibt es diesen Bereich nicht.
 
 **Kindersicherung.** Im Konto-Menü unter „Einstellungen“ eine PIN setzen (4 bis 8 Ziffern; gilt nur auf diesem
-Gerät). Danach lassen sich Gruppen sperren; einen einzelnen Sender sperrst du in der Liste mit
+Gerät). Danach lassen sich Gruppen sperren; einen einzelnen Sender sperren Sie in der Liste mit
 langem Drücken oder im Programm. Gesperrte Sender fragen die PIN. Nach 5 falschen Eingaben
 ruht die Eingabe eine Minute. Auf geteilten Telefonen richtet die Technik die Kindersicherung ein.
 

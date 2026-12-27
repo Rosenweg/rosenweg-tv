@@ -173,10 +173,10 @@ class TvSteuerung extends ChangeNotifier {
     if (ohneBild) {
       return 'Bei diesem Sender kommt der Ton, aber kein Bild: Dieses Gerät kann das Video nicht darstellen'
           '${hevc ? ' (HEVC ohne Hardware-Unterstützung)' : ''}. '
-          '${hevc ? 'Wähle in den Einstellungen «Sparsam (720p)» oder schaue' : 'Schaue'} auf einem anderen Gerät.';
+          '${hevc ? 'Wählen Sie in den Einstellungen «Sparsam (720p)» oder schauen Sie' : 'Schauen Sie'} auf einem anderen Gerät.';
     }
     if (apiFehler != null) return fehlerText(apiFehler);
-    return 'Dieser Sender lässt sich gerade nicht abspielen. Prüfe die Internetverbindung; '
+    return 'Dieser Sender lässt sich gerade nicht abspielen. Prüfen Sie die Internetverbindung; '
         'bleibt es so, kann der Sender oder der Fernsehdienst gestört sein.';
   }
 
@@ -219,7 +219,7 @@ class TvSteuerung extends ChangeNotifier {
     if (++_neu > 3) {
       _setze(() {
         phase = TvPhase.fehler;
-        fehler = 'Die Verbindung zum Sender reisst immer wieder ab. Prüfe das Netz und versuche es nochmals.';
+        fehler = 'Die Verbindung zum Sender reisst immer wieder ab. Prüfen Sie das Netz und versuchen Sie es nochmals.';
       });
       return;
     }
